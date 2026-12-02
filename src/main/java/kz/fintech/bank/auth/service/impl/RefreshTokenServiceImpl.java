@@ -1,5 +1,6 @@
 package kz.fintech.bank.auth.service.impl;
 
+import kz.fintech.bank.auth.dto.request.AuthDto.RefreshTokenRequest;
 import kz.fintech.bank.auth.dto.request.TokenDto.IssuedRefreshToken;
 import kz.fintech.bank.auth.entity.AuthUser;
 import kz.fintech.bank.auth.entity.RefreshToken;
@@ -51,6 +52,15 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         }
         storedToken.revoke(now);
         return storedToken.getUser();
+    }
+
+    @Override
+    @Transactional
+    public void revoke(String token) {
+        Instant now = clock.instant();
+        refreshTokenRepository.findByTokenHash(hash(token))
+                .filter(storedToken -> storedToken.isActive(now))
+                .ifPresent(storedToken -> storedToken.revoke(now));
     }
 
     private String generateOpaqueToken() {

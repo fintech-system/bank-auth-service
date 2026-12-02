@@ -8,4 +8,6 @@ public interface RefreshTokenService {
     IssuedRefreshToken issue(AuthUser user);
 
     AuthUser rotate(String token);
+
+    void revoke(String token);
 }
