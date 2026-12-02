@@ -8,6 +8,7 @@ import kz.fintech.bank.auth.dto.request.AuthDto.RegisterRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.UserResponse;
 import kz.fintech.bank.auth.dto.request.AuthDto.LoginRequest;
 import kz.fintech.bank.auth.dto.response.AuthResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -44,5 +45,13 @@ public interface AuthController {
     )
     @PostMapping("/refresh")
     AuthResponse refreshToken(@Valid @RequestBody RefreshTokenRequest request);
+
+    @Operation(
+            summary = "Выйти из аккаунта",
+            description = ""
+    )
+    @PostMapping("/logout")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void logout(@Valid @RequestBody RefreshTokenRequest request);
 
 }

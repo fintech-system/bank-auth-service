@@ -38,4 +38,9 @@ public class AuthControllerImpl implements AuthController {
     public AuthResponse refreshToken(RefreshTokenRequest request) {
         return authService.refreshToken(request);
     }
+
+    @Override
+    public void logout(RefreshTokenRequest request) {
+        authService.logout(request);
+    }
 }

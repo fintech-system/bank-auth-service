@@ -86,6 +86,12 @@ public class AuthServiceImpl implements AuthService {
         return createAuthResponse(user);
     }
 
+    @Override
+    @Transactional
+    public void logout(RefreshTokenRequest request) {
+        refreshTokenService.revoke(request.refreshToken());
+    }
+
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }
