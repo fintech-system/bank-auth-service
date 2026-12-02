@@ -1,5 +1,6 @@
 package kz.fintech.bank.auth.service.impl;
 
+import kz.fintech.bank.auth.dto.request.AuthDto.RefreshTokenRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.LoginRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.RegisterRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.UserResponse;
@@ -38,16 +39,12 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public AuthResponse login(LoginRequest request) {
-
         String email = normalizeEmail(request.email());
-
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(email, request.password())
         );
-
         AuthUser user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new BusinessException(AuthErrorCode.USER_NOT_FOUND));
-
         return createAuthResponse(user);
     }
 
@@ -77,6 +74,16 @@ public class AuthServiceImpl implements AuthService {
                 AccountStatus.ACTIVE
         );
         return createUserResponse(userRepository.save(user));
+    }
+
+    @Override
+    @Transactional
+    public AuthResponse refreshToken(RefreshTokenRequest request) {
+        AuthUser user = refreshTokenService.rotate(request.refreshToken());
+        if (!user.isActive()) {
+            throw new BusinessException(AuthErrorCode.USER_BLOCKED);
+        }
+        return createAuthResponse(user);
     }
 
     private String normalizeEmail(String email) {

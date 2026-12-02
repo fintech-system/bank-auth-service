@@ -31,6 +31,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/v1/auth/register",
                                 "/v1/auth/login",
+                                "/v1/auth/refresh",
                                 "/.well-known/jwks.json",
                                 "/actuator/health/**",
                                 "/actuator/info",

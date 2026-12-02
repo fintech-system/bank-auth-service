@@ -25,6 +25,11 @@ public final class AuthDto {
     ) {
     }
 
+    public record RefreshTokenRequest(
+            @NotBlank String refreshToken
+    ) {
+    }
+
     public record UserResponse(
             UUID userId,
             String email,

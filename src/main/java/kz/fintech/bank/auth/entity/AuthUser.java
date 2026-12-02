@@ -62,4 +62,7 @@ public class AuthUser {
         this.createdAt = Instant.now();
     }
 
+    public boolean isActive() {
+        return status == AccountStatus.ACTIVE;
+    }
 }

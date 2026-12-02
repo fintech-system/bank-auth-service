@@ -1,5 +1,6 @@
 package kz.fintech.bank.auth.service;
 
+import kz.fintech.bank.auth.dto.request.AuthDto.RefreshTokenRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.RegisterRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.UserResponse;
 import kz.fintech.bank.auth.dto.request.AuthDto.LoginRequest;
@@ -14,4 +15,7 @@ public interface AuthService {
     UserResponse me(UUID userId);
 
     UserResponse register(RegisterRequest request);
+
+    AuthResponse refreshToken(RefreshTokenRequest request);
+
 }
