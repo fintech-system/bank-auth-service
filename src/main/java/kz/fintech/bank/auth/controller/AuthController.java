@@ -3,6 +3,7 @@ package kz.fintech.bank.auth.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
+import kz.fintech.bank.auth.dto.request.AuthDto.RefreshTokenRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.RegisterRequest;
 import kz.fintech.bank.auth.dto.request.AuthDto.UserResponse;
 import kz.fintech.bank.auth.dto.request.AuthDto.LoginRequest;
@@ -36,5 +37,12 @@ public interface AuthController {
     )
     @PostMapping("/register")
     UserResponse register(@Valid @RequestBody RegisterRequest request);
+
+    @Operation(
+            summary = "Обновить токен",
+            description = ""
+    )
+    @PostMapping("/refresh")
+    AuthResponse refreshToken(@Valid @RequestBody RefreshTokenRequest request);
 
 }

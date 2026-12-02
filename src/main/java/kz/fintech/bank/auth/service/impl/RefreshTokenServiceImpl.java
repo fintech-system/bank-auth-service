@@ -3,11 +3,14 @@ package kz.fintech.bank.auth.service.impl;
 import kz.fintech.bank.auth.dto.request.TokenDto.IssuedRefreshToken;
 import kz.fintech.bank.auth.entity.AuthUser;
 import kz.fintech.bank.auth.entity.RefreshToken;
+import kz.fintech.bank.auth.exception.AuthErrorCode;
 import kz.fintech.bank.auth.jwt.JwtProperties;
 import kz.fintech.bank.auth.repo.RefreshTokenRepository;
 import kz.fintech.bank.auth.service.RefreshTokenService;
+import kz.fintech.bank.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -36,13 +39,27 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         return new IssuedRefreshToken(token, expiresAt);
     }
 
+    @Override
+    @Transactional
+    public AuthUser rotate(String token) {
+        String tokenHash = hash(token);
+        var storedToken = refreshTokenRepository.findByTokenHash(tokenHash)
+                .orElseThrow(() -> new BusinessException(AuthErrorCode.INVALID_REFRESH_TOKEN));
+        Instant now = Instant.now();
+        if (!storedToken.isActive(now)) {
+            throw new BusinessException(AuthErrorCode.INVALID_REFRESH_TOKEN);
+        }
+        storedToken.revoke(now);
+        return storedToken.getUser();
+    }
+
     private String generateOpaqueToken() {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    static String hash(String token) {
+    private String hash(String token) {
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256")
                     .digest(token.getBytes(StandardCharsets.UTF_8));

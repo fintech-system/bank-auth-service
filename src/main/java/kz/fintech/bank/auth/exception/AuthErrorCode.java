@@ -9,6 +9,7 @@ public enum AuthErrorCode implements ErrorCode {
 
     EMAIL_ALREADY_USED(HttpStatus.CONFLICT),
     USER_NOT_FOUND(HttpStatus.NOT_FOUND),
+    USER_BLOCKED(HttpStatus.FORBIDDEN),
     INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED);
 
     private final HttpStatus status;
